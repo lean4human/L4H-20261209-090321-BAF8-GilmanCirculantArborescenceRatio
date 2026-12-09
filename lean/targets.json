@@ -24,6 +24,30 @@
           "value": "这一问题问是否有一个显式图族，在每个阶数上都实现内向生成树计数的最大变化幅度。比较时，每个图的两个极值均取遍该图的所有欧拉定向。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 7 the six signed steps give the six distinct nonzero residues and the circulant is K₇. The boundary is included, and n below seven is outside the formalized range.",
+        "correspondence": {
+          "conclusion": "For each eligible order and every eligible competing graph H, the rational ratio for H is at most the ratio for the circulant at the same order.",
+          "correspondence": "Relabel the vertices by Fin n and use the root independence stated in §1.1 to choose zero. Boolean arc tables enumerate each balanced orientation once and rational extrema give the ordinary ratio because every count is positive.",
+          "definitions": "Use the simple Cayley graph on residues modulo n with steps ±1, ±2 and ±3. Count inward spanning trees for each Eulerian orientation, and divide the attained largest count by the attained smallest count.",
+          "hypotheses": "Each n is an integer at least seven as in Theorem 1.8. The competing graph is connected, simple, has n vertices and has even degree at every vertex, using the conventions in footnote 1 and the Notation paragraph.",
+          "reviewer": "site-review-W5BxhrYFL3dNdH9jt72667qF_bStx6zBiKumBFMGzgc",
+          "scope": "The proposition formalizes the pointwise reading of Question 4.5. The preceding paragraph on p. 17 raises a separate question about the exponential base in the asymptotic bound.",
+          "source_statement": "Pico Gilman, Ratios of Bounds on Arborescences, arXiv:2612.00800v1, §4, Question 4.5 on p. 17. The question asks whether this family maximizes maxarb(H)/minarb(H) as a function of the vertex count."
+        },
+        "dependencies": "The target uses Mathlib simple graphs, finite sets, natural cardinalities and rational arithmetic. The separate disproof uses the fixed TrureTuring result at 837f9c718ae0607cf45876459311ba4677717d22.",
+        "domains": "Graph orders are naturals at least seven, vertex sets are Fin n, and the inputs are undirected simple graphs. The tree counts are natural numbers and the ratio is rational.",
+        "evidence": {
+          "audit_sha256": "30fa22eaa1d0dc8f26b140aaf430d5d49b849110549760fda2e639e3593af9fb",
+          "owner_pull_request": 1,
+          "proposal_sha256": "18afd4e5927775d75010e629b980130d1df5a3e31622856f1372ad911fd83ce1"
+        },
+        "nonvacuity": "An Euler tour of H yields a balanced orientation, and the three positive steps give a balanced orientation of the circulant. In either connected graph, reachability to the root follows from balance across cuts, so each orientation has an inward spanning tree and its count is positive.",
+        "preparer": "site-publication-b5942a3a5e7e39ca054c44a512f99855d784850e",
+        "reviewer": "site-review-W5BxhrYFL3dNdH9jt72667qF_bStx6zBiKumBFMGzgc",
+        "source_sha256": "f71ddf36ce391aafa83eca87d46959bfcda65c433a6a76ca8ca0b83e8dec07bc",
+        "target_digest": "5c6b194f3910b5bc8e9dfdfe8904e2e5af4ca4f3a534f1ab3aace139f41c344f"
+      },
       "source": {
         "authors": [
           "Pico Gilman"
@@ -34,7 +58,7 @@
         "revision": "b5942a3a5e7e39ca054c44a512f99855d784850e",
         "sha256": "f71ddf36ce391aafa83eca87d46959bfcda65c433a6a76ca8ca0b83e8dec07bc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "5c6b194f3910b5bc8e9dfdfe8904e2e5af4ca4f3a534f1ab3aace139f41c344f"
     }
   }
