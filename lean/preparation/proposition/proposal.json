@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a connected simple graph $H$ with all vertex degrees even",
+      "id": "eligible-graphs",
+      "lean_fragment": "∀ (n : ℕ) (hn : 7 ≤ n) (G : SimpleGraph (Fin n)),\n    G.Connected → (∀ i, Even (Nat.card {j // G.Adj i j})) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $n\\ge 7$, let $C_n=\\operatorname{Cay}(\\mathbb Z/n\\mathbb Z,\\{\\pm1,\\pm2,\\pm3\\})$.",
+      "id": "circulant",
+      "lean_fragment": "def GilmanCirculantRatio.circulant (n : ℕ) : SimpleGraph (Fin n) :=\n  SimpleGraph.fromRel (fun i j =>\n    j.val = (i.val + 1) % n ∨ j.val = (i.val + 2) % n ∨ j.val = (i.val + 3) % n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An Eulerian orientation assigns one direction to each edge and has equal in-degree and out-degree at every vertex.",
+      "id": "eulerian-orientations",
+      "lean_fragment": "def GilmanCirculantRatio.Orients {n : ℕ} (G : SimpleGraph (Fin n))\n    (E : Fin n → Fin n → Prop) : Prop :=\n  (∀ i j, G.Adj i j ↔ E i j ∨ E j i) ∧ (∀ i j, E i j → ¬ E j i)\n\ndef GilmanCirculantRatio.Balanced {n : ℕ} (E : Fin n → Fin n → Prop)\n    [DecidableRel E] : Prop :=\n  ∀ i, GilmanCirculantRatio.outDegree E i =\n    GilmanCirculantRatio.outDegree (fun j k => E k j) i\n\n/-- A balanced assignment of one direction to every edge. -/\nstructure GilmanCirculantRatio.EulerianOrientation {n : ℕ} (G : SimpleGraph (Fin n)) where\n  arc : Fin n → Fin n → Bool\n  orients : GilmanCirculantRatio.Orients G (fun i j => arc i j = true)\n  balanced : GilmanCirculantRatio.Balanced (fun i j => arc i j = true)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In each orientation count the spanning trees in which every edge points toward the chosen root.",
+      "id": "inward-spanning-trees",
+      "lean_fragment": "def GilmanCirculantRatio.Rooted {α : Type*} (r : α) (F : Finset (α × α)) : Prop :=\n  (∀ edge ∈ F, edge.1 ≠ edge.2) ∧ (GilmanCirculantRatio.underlying F).IsAcyclic ∧\n  (∀ v, (GilmanCirculantRatio.underlying F).Reachable v r) ∧\n  (∀ i j, (i, j) ∈ F →\n    (GilmanCirculantRatio.underlying F).dist r i < (GilmanCirculantRatio.underlying F).dist r j)\n\n/-- Count spanning trees whose directed edges all point toward the root. -/\nnoncomputable def GilmanCirculantRatio.count {n : ℕ} {G : SimpleGraph (Fin n)}\n    (r : Fin n) (O : GilmanCirculantRatio.EulerianOrientation G) : ℕ :=\n  Nat.card {F : Finset (Fin n × Fin n) //\n    GilmanCirculantRatio.Rooted r F ∧ ∀ edge ∈ F, O.arc edge.2 edge.1 = true}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "By the root independence noted in §1.1, label the vertices by $0,\\dots,n-1$ and use root $0$.",
+      "id": "root-choice",
+      "lean_fragment": "let r : Fin n := ⟨0, by omega⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every count is positive, and the minimum and maximum are attained.",
+      "id": "attained-extrema",
+      "lean_fragment": "noncomputable def GilmanCirculantRatio.extremaRatio {α : Type*} [Fintype α]\n    [Nonempty α] (f : α → ℕ) : ℚ :=\n  let values := Finset.univ.image f\n  have h : values.Nonempty := Finset.univ_nonempty.image f\n  (values.max' h : ℚ) / (values.min' h : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that every such graph $H$ on $n$ vertices satisfies\n$$\nR(H)\\le R(C_n)?\n$$",
+      "id": "pointwise-comparison",
+      "lean_fragment": "GilmanCirculantRatio.extremaRatio (GilmanCirculantRatio.count (G := G) r) ≤\n        GilmanCirculantRatio.extremaRatio\n          (GilmanCirculantRatio.count (G := GilmanCirculantRatio.circulant n) r)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-b5942a3a5e7e39ca054c44a512f99855d784850e",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target compares the attained maximum-to-minimum count ratios for all eligible graphs and the circulant at the same order, using one fixed root and the full set of balanced orientations.",
+      "credit": "Pico Gilman posed Question 4.5 and proved the exponential lower bound in Theorem 1.8. The pinned TrureTuring declaration refutes the pointwise comparison with a graph on 24 vertices.",
+      "motivation": "For a fixed undirected graph the number of inward spanning arborescences can depend on the Eulerian orientation. Gilman asks whether the six-neighbor circulant gives the largest ratio of the two extrema at each graph order.",
+      "statement": "For every integer $n\\ge 7$, let $C_n=\\operatorname{Cay}(\\mathbb Z/n\\mathbb Z,\\{\\pm1,\\pm2,\\pm3\\})$. For a connected simple graph $H$ with all vertex degrees even, let $R(H)=\\operatorname{maxarb}(H)/\\operatorname{minarb}(H)$, where the extrema range over all Eulerian orientations of $H$. Is it true that every such graph $H$ on $n$ vertices satisfies\n$$\nR(H)\\le R(C_n)?\n$$",
+      "title": "Gilman’s Question 4.5 on the extremal arborescence ratio of the six-neighbor circulant"
+    },
+    "zh": {
+      "contribution": "Lean 在相同阶数下比较任意符合条件的图与循环图，固定根为零，并在全部平衡定向上取可达到的最大计数和最小计数。",
+      "credit": "Pico Gilman 提出问题 4.5，并在定理 1.8 证明指数下界。TrureTuring 固定提交中的声明用一个 24 顶点图否证逐阶比较。",
+      "motivation": "同一无向图的内向生成树数可随欧拉定向改变。Gilman 询问在固定顶点数时，六邻点循环图的最大计数与最小计数之比能否达到所有同阶欧拉图中的最大值。",
+      "statement": "对每个整数 $n\\ge 7$，令 $C_n=\\operatorname{Cay}(\\mathbb Z/n\\mathbb Z,\\{\\pm1,\\pm2,\\pm3\\})$。对任意连通且各顶点度数均为偶数的简单图 $H$，令 $R(H)=\\operatorname{maxarb}(H)/\\operatorname{minarb}(H)$，其中最大值和最小值均取遍 $H$ 的所有欧拉定向。每个有 $n$ 个顶点的这类图 $H$ 是否均满足\n$$\nR(H)\\le R(C_n)?\n$$",
+      "title": "Gilman 问题 4.5 中六邻点循环图的内向生成树计数比值是否最大"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-090321-BAF8-GilmanCirculantArborescenceRatio",
+  "review_scope": {
+    "boundary_cases": "At n = 7 the six signed steps give the six distinct nonzero residues and the circulant is K₇. The boundary is included, and n below seven is outside the formalized range.",
+    "correspondence": {
+      "conclusion": "For each eligible order and every eligible competing graph H, the rational ratio for H is at most the ratio for the circulant at the same order.",
+      "correspondence": "Relabel the vertices by Fin n and use the root independence stated in §1.1 to choose zero. Boolean arc tables enumerate each balanced orientation once and rational extrema give the ordinary ratio because every count is positive.",
+      "definitions": "Use the simple Cayley graph on residues modulo n with steps ±1, ±2 and ±3. Count inward spanning trees for each Eulerian orientation, and divide the attained largest count by the attained smallest count.",
+      "hypotheses": "Each n is an integer at least seven as in Theorem 1.8. The competing graph is connected, simple, has n vertices and has even degree at every vertex, using the conventions in footnote 1 and the Notation paragraph.",
+      "reviewer": "site-review-W5BxhrYFL3dNdH9jt72667qF_bStx6zBiKumBFMGzgc",
+      "scope": "The proposition formalizes the pointwise reading of Question 4.5. The preceding paragraph on p. 17 raises a separate question about the exponential base in the asymptotic bound.",
+      "source_statement": "Pico Gilman, Ratios of Bounds on Arborescences, arXiv:2612.00800v1, §4, Question 4.5 on p. 17. The question asks whether this family maximizes maxarb(H)/minarb(H) as a function of the vertex count."
+    },
+    "dependencies": "The target uses Mathlib simple graphs, finite sets, natural cardinalities and rational arithmetic. The separate disproof uses the fixed TrureTuring result at 837f9c718ae0607cf45876459311ba4677717d22.",
+    "domains": "Graph orders are naturals at least seven, vertex sets are Fin n, and the inputs are undirected simple graphs. The tree counts are natural numbers and the ratio is rational.",
+    "nonvacuity": "An Euler tour of H yields a balanced orientation, and the three positive steps give a balanced orientation of the circulant. In either connected graph, reachability to the root follows from balance across cuts, so each orientation has an inward spanning tree and its count is positive.",
+    "preparer": "site-publication-b5942a3a5e7e39ca054c44a512f99855d784850e",
+    "reviewer": "site-review-W5BxhrYFL3dNdH9jt72667qF_bStx6zBiKumBFMGzgc",
+    "source_sha256": "f71ddf36ce391aafa83eca87d46959bfcda65c433a6a76ca8ca0b83e8dec07bc",
+    "target_digest": "5c6b194f3910b5bc8e9dfdfe8904e2e5af4ca4f3a534f1ab3aace139f41c344f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Pico Gilman"
+    ],
+    "locator": "arXiv:2612.00800v1. §4, Question 4.5, p. 17. The Cayley graph is defined on pp. 15–16, and Theorem 1.8 on p. 3 gives the range N ≥ 7. 第 4 节问题 4.5，第 17 页。Cayley 图定义见第 15–16 页，阶数范围 N ≥ 7 见第 3 页定理 1.8。",
+    "path": "README.md",
+    "prior_credit": "Pico Gilman posed Question 4.5. His Theorem 1.8 establishes an exponential lower bound for the ratio of the two extrema on this circulant family.",
+    "revision": "b5942a3a5e7e39ca054c44a512f99855d784850e",
+    "sha256": "f71ddf36ce391aafa83eca87d46959bfcda65c433a6a76ca8ca0b83e8dec07bc"
+  },
+  "source_digest": "f71ddf36ce391aafa83eca87d46959bfcda65c433a6a76ca8ca0b83e8dec07bc",
+  "sources": {
+    "README.md": {
+      "sha256": "f71ddf36ce391aafa83eca87d46959bfcda65c433a6a76ca8ca0b83e8dec07bc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef GilmanCirculantRatio.outDegree {n : ℕ} (E : Fin n → Fin n → Prop)\n    [DecidableRel E] (i : Fin n) : ℕ :=\n  (Finset.univ.filter (E i)).card\n\ndef GilmanCirculantRatio.Orients {n : ℕ} (G : SimpleGraph (Fin n))\n    (E : Fin n → Fin n → Prop) : Prop :=\n  (∀ i j, G.Adj i j ↔ E i j ∨ E j i) ∧ (∀ i j, E i j → ¬ E j i)\n\ndef GilmanCirculantRatio.Balanced {n : ℕ} (E : Fin n → Fin n → Prop)\n    [DecidableRel E] : Prop :=\n  ∀ i, GilmanCirculantRatio.outDegree E i =\n    GilmanCirculantRatio.outDegree (fun j k => E k j) i\n\n/-- A balanced assignment of one direction to every edge. -/\nstructure GilmanCirculantRatio.EulerianOrientation {n : ℕ} (G : SimpleGraph (Fin n)) where\n  arc : Fin n → Fin n → Bool\n  orients : GilmanCirculantRatio.Orients G (fun i j => arc i j = true)\n  balanced : GilmanCirculantRatio.Balanced (fun i j => arc i j = true)\n\ninstance {n : ℕ} (G : SimpleGraph (Fin n)) :\n    Finite (GilmanCirculantRatio.EulerianOrientation G) :=\n  Finite.of_injective GilmanCirculantRatio.EulerianOrientation.arc (by\n    rintro ⟨a, ha, ba⟩ ⟨b, hb, bb⟩ h\n    cases h\n    rfl)\n\nnoncomputable instance {n : ℕ} (G : SimpleGraph (Fin n)) :\n    Fintype (GilmanCirculantRatio.EulerianOrientation G) :=\n  Fintype.ofFinite _\n\n/-- The undirected simple circulant with steps ±1, ±2 and ±3. -/\ndef GilmanCirculantRatio.circulant (n : ℕ) : SimpleGraph (Fin n) :=\n  SimpleGraph.fromRel (fun i j =>\n    j.val = (i.val + 1) % n ∨ j.val = (i.val + 2) % n ∨ j.val = (i.val + 3) % n)\n\ndef GilmanCirculantRatio.underlying {α : Type*} (F : Finset (α × α)) : SimpleGraph α :=\n  SimpleGraph.fromRel (fun i j => (i, j) ∈ F)\n\n/-- Store each tree edge with its parent first and its child second. -/\ndef GilmanCirculantRatio.Rooted {α : Type*} (r : α) (F : Finset (α × α)) : Prop :=\n  (∀ edge ∈ F, edge.1 ≠ edge.2) ∧ (GilmanCirculantRatio.underlying F).IsAcyclic ∧\n  (∀ v, (GilmanCirculantRatio.underlying F).Reachable v r) ∧\n  (∀ i j, (i, j) ∈ F →\n    (GilmanCirculantRatio.underlying F).dist r i < (GilmanCirculantRatio.underlying F).dist r j)\n\n/-- Count spanning trees whose directed edges all point toward the root. -/\nnoncomputable def GilmanCirculantRatio.count {n : ℕ} {G : SimpleGraph (Fin n)}\n    (r : Fin n) (O : GilmanCirculantRatio.EulerianOrientation G) : ℕ :=\n  Nat.card {F : Finset (Fin n × Fin n) //\n    GilmanCirculantRatio.Rooted r F ∧ ∀ edge ∈ F, O.arc edge.2 edge.1 = true}\n\n/-- The largest value divided by the smallest value on a finite inhabited domain. -/\nnoncomputable def GilmanCirculantRatio.extremaRatio {α : Type*} [Fintype α]\n    [Nonempty α] (f : α → ℕ) : ℚ :=\n  let values := Finset.univ.image f\n  have h : values.Nonempty := Finset.univ_nonempty.image f\n  (values.max' h : ℚ) / (values.min' h : ℚ)\n\n/-- The pointwise extremality claim in Gilman's Question 4.5. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 7 ≤ n) (G : SimpleGraph (Fin n)),\n    G.Connected → (∀ i, Even (Nat.card {j // G.Adj i j})) →\n    ∀ (hG : Nonempty (GilmanCirculantRatio.EulerianOrientation G))\n      (hC : Nonempty (GilmanCirculantRatio.EulerianOrientation (GilmanCirculantRatio.circulant n))),\n      letI : Nonempty (GilmanCirculantRatio.EulerianOrientation G) := hG\n      letI : Nonempty (GilmanCirculantRatio.EulerianOrientation (GilmanCirculantRatio.circulant n)) := hC\n      let r : Fin n := ⟨0, by omega⟩\n      GilmanCirculantRatio.extremaRatio (GilmanCirculantRatio.count (G := G) r) ≤\n        GilmanCirculantRatio.extremaRatio\n          (GilmanCirculantRatio.count (G := GilmanCirculantRatio.circulant n) r)\n",
+    "state": "preparing",
+    "target_digest": "5c6b194f3910b5bc8e9dfdfe8904e2e5af4ca4f3a534f1ab3aace139f41c344f"
+  },
+  "target_id": "proposition"
+}
