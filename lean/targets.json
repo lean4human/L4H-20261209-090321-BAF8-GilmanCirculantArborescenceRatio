@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-090321-BAF8-GilmanCirculantArborescenceRatio",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 7$, let $C_n=\\operatorname{Cay}(\\mathbb Z/n\\mathbb Z,\\{\\pm1,\\pm2,\\pm3\\})$. For a connected simple graph $H$ with all vertex degrees even, let $R(H)=\\operatorname{maxarb}(H)/\\operatorname{minarb}(H)$, where the extrema range over all Eulerian orientations of $H$. Is it true that every such graph $H$ on $n$ vertices satisfies\n$$\nR(H)\\le R(C_n)?\n$$",
+          "title": "Gilman’s Question 4.5 on the extremal arborescence ratio of the six-neighbor circulant",
+          "value": "The question asks whether one explicit family realizes the greatest possible variation in arborescence counts at every graph order. The comparison involves the true extrema over all Eulerian orientations on each graph."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 7$，令 $C_n=\\operatorname{Cay}(\\mathbb Z/n\\mathbb Z,\\{\\pm1,\\pm2,\\pm3\\})$。对任意连通且各顶点度数均为偶数的简单图 $H$，令 $R(H)=\\operatorname{maxarb}(H)/\\operatorname{minarb}(H)$，其中最大值和最小值均取遍 $H$ 的所有欧拉定向。每个有 $n$ 个顶点的这类图 $H$ 是否均满足\n$$\nR(H)\\le R(C_n)?\n$$",
+          "title": "Gilman 问题 4.5 中六邻点循环图的内向生成树计数比值是否最大",
+          "value": "这一问题问是否有一个显式图族，在每个阶数上都实现内向生成树计数的最大变化幅度。比较时，每个图的两个极值均取遍该图的所有欧拉定向。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Pico Gilman"
+        ],
+        "locator": "arXiv:2612.00800v1. §4, Question 4.5, p. 17. The Cayley graph is defined on pp. 15–16, and Theorem 1.8 on p. 3 gives the range N ≥ 7. 第 4 节问题 4.5，第 17 页。Cayley 图定义见第 15–16 页，阶数范围 N ≥ 7 见第 3 页定理 1.8。",
+        "path": "README.md",
+        "prior_credit": "Pico Gilman posed Question 4.5. His Theorem 1.8 establishes an exponential lower bound for the ratio of the two extrema on this circulant family.",
+        "revision": "b5942a3a5e7e39ca054c44a512f99855d784850e",
+        "sha256": "f71ddf36ce391aafa83eca87d46959bfcda65c433a6a76ca8ca0b83e8dec07bc"
+      },
+      "state": "preparing",
+      "target_digest": "5c6b194f3910b5bc8e9dfdfe8904e2e5af4ca4f3a534f1ab3aace139f41c344f"
+    }
+  }
 }
