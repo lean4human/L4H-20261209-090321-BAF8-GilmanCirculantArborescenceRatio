@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "All graphs at n = 7 satisfying the graph assumptions are included. A connected cycle gives eligible competitors at every order in the range.",
+      "clause": "eligible-graphs",
+      "conclusion": "Every eligible unlabeled graph can be relabeled on Fin n. Such relabeling bijects orientations and their rooted trees, preserving the ratio.",
+      "definitions": "SimpleGraph gives symmetric loopless adjacency, and the cardinality of the subtype of adjacent vertices is the undirected vertex degree.",
+      "dependencies": "Mathlib supplies the type of simple graphs, reachability-based connectedness, natural cardinality and parity.",
+      "hypotheses": "The competitor is connected and all degrees are even. For n ≥ 7, connectedness also excludes isolated vertices, as stipulated in footnote 1.",
+      "nonvacuity": "Connectedness and even degrees yield an Euler tour, so every eligible graph has a balanced orientation and its comparison can be instantiated.",
+      "quantifiers": "For each natural n with a proof of 7 ≤ n, the proposition ranges over every simple graph on the full set Fin n and checks parity at every vertex.",
+      "scope_and_credit": "The general graph convention is Gilman's footnote 1 on p. 1 and the Notation paragraph on p. 4. Question 4.5 applies this convention to the competitor.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 7 the six steps exhaust the nonzero residues, giving the complete graph on seven vertices.",
+      "clause": "circulant",
+      "conclusion": "The graph is exactly the undirected Cayley circulant on the right side of the same-order comparison.",
+      "definitions": "The positive-step relation lists additions by one, two and three modulo n. SimpleGraph.fromRel symmetrizes it and excludes loops, giving the six signed steps.",
+      "dependencies": "Mathlib supplies Fin n and SimpleGraph.fromRel. The modulo operation on natural representatives realizes the cyclic group adjacency.",
+      "hypotheses": "The target order premise n ≥ 7 ensures that all six residues are distinct and nonzero, as required by the Cayley construction with N > 2k for k = 3.",
+      "nonvacuity": "The step one connects every residue, and orienting all three positive steps gives each vertex three arcs in and three arcs out.",
+      "quantifiers": "At each eligible n, the defining relation is evaluated for every ordered pair of residues represented by Fin n.",
+      "scope_and_credit": "Gilman defines the Cayley construction on pp. 15–16 and specifies the six-neighbor case in Theorem 1.8 and Lemma 4.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order-seven circulant has three incoming and three outgoing arcs at every vertex in the positive-step orientation, as do all larger circulants under that orientation.",
+      "clause": "eulerian-orientations",
+      "conclusion": "The structure ranges over precisely the Eulerian orientations used in Gilman's extrema after restricting to the connected graphs in the target.",
+      "definitions": "The adjacency equivalence requires an arc on each edge and forbids arcs on nonedges. Antisymmetry excludes two directions on one edge. Filtering by the transposed relation counts incoming arcs.",
+      "dependencies": "Finset membership filters compute in-degree and out-degree, and the finite orientation instance is induced by the injective arc-table projection.",
+      "hypotheses": "For the connected graphs used here, balance implies strong connectivity. The set reachable from any vertex has no outgoing arc, so balance forces it to have no incoming arc and connectedness forces it to be the whole graph.",
+      "nonvacuity": "An Euler tour supplies the competitor's arc table and the positive steps supply the circulant's arc table. There are finitely many Boolean tables, with proof fields irrelevant to their identity.",
+      "quantifiers": "Orientation tests quantify over all vertex pairs and the balance test quantifies over all vertices. Each choice of directions corresponds to one Boolean arc table.",
+      "scope_and_credit": "The orientation rule is in §1.1 on p. 2 and the directed Eulerian convention appears in footnote 1 on p. 1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the smallest allowed n there are seven vertices, so each counted tree spans them with six edges. The root has no outgoing arc in the tree.",
+      "clause": "inward-spanning-trees",
+      "conclusion": "Every inward spanning tree yields a unique finite set of parent-child pairs, and every counted set gives a tree with a unique directed path from each vertex to the root.",
+      "definitions": "Acyclicity and reachability give a spanning tree. The strict distance inequality puts the parent first in every stored pair, so the required arc from the second vertex to the first points toward the root.",
+      "dependencies": "Mathlib simple-graph acyclicity, reachability and distance constrain the underlying tree, and Nat.card counts its finite subtype of valid encodings.",
+      "hypotheses": "All selected arcs must belong to the orientation, hence every selected edge belongs to H. The loop check and strict distances exclude both diagonal pairs and duplicate reverse encodings.",
+      "nonvacuity": "In a strongly connected orientation, choose for each nonroot an arc reducing directed distance to the root by one. The resulting arcs form an inward spanning tree.",
+      "quantifiers": "For each orientation and chosen root, the cardinality ranges over finite sets of ordered vertex pairs and requires every vertex of Fin n to reach the root in the underlying tree.",
+      "scope_and_credit": "Gilman's definition in §1.1 on p. 1 specifies the inward direction and the unique path condition. The local encoding agrees with the pinned InArborescence definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The construction includes root zero already at n = 7 and makes no reference to a root of the empty graph.",
+      "clause": "root-choice",
+      "conclusion": "The rooted count is the same for every possible root of a given Eulerian orientation, so fixing zero preserves each count and its extrema.",
+      "definitions": "The root is the vertex with value zero in Fin n. Inward paths and tree edge directions are interpreted relative to this selected vertex.",
+      "dependencies": "Fin n represents the labels and omega discharges the natural inequality establishing membership of zero.",
+      "hypotheses": "The order premise ensures zero exists, and the balanced strongly connected orientations meet the root-independence conditions in §1.1.",
+      "nonvacuity": "The positive order supplies a root and strong connectivity supplies at least one inward spanning tree at that root.",
+      "quantifiers": "For each order and each eligible graph, the same label zero is used for every orientation and for both graphs in the comparison.",
+      "scope_and_credit": "Gilman states root independence before Theorem 1.2 in §1.1. The fixed root is an encoding choice for that root-independent count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A count set with one value has equal positive extrema and gives ratio one. The nonempty orientation obligations exclude an empty count set.",
+      "clause": "attained-extrema",
+      "conclusion": "The maximum and minimum are attained in their respective orientation classes, and the rational division gives the usual ratio of the two positive integers.",
+      "definitions": "The image records precisely the realized natural counts, so repetitions do not affect its extrema. Both extrema are cast to rationals before division.",
+      "dependencies": "Finset.univ.image, max' and min' compute the attained extrema. Rational casts preserve their numerical values and the ordinary division.",
+      "hypotheses": "The target supplies Nonempty instances for both orientation types. Each member is strongly connected by graph connectedness and balance, so every count is positive.",
+      "nonvacuity": "Euler tours or the positive-step orientation supply the required inhabitants. Strong connectivity yields at least one inward tree per orientation, so the denominator is nonzero.",
+      "quantifiers": "The image is taken over the complete finite orientation type, both for a competitor and for the circulant. Extrema are taken separately in each image.",
+      "scope_and_credit": "Question 1.1 introduces minarb and maxarb over Eulerian orientations. Question 4.5 compares their ratio using those same extrema.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The order-seven case is included and a single eligible order with a strictly larger competing ratio suffices to refute the universally quantified claim.",
+      "clause": "pointwise-comparison",
+      "conclusion": "The competitor's ratio is on the left of ≤ and the circulant's ratio is on the right. Equality is allowed, including the case when the competitor is the circulant.",
+      "definitions": "Each ratio is maximum inward tree count divided by minimum inward tree count across the corresponding graph's full Eulerian orientation type.",
+      "dependencies": "The conclusion combines the frozen circulant, orientation, count and extrema definitions. TrureTuring is used in the separate disproof.",
+      "hypotheses": "The quantified Nonempty witnesses permit taking extrema and are available for every eligible graph and circulant. The root is zero and each denominator is positive.",
+      "nonvacuity": "There are eligible competitors at every included order, and both sides use positive attained counts. The inequality therefore compares actual ratios at each order.",
+      "quantifiers": "After choosing each n ≥ 7 the proposition takes every connected even-degree simple graph on Fin n. Both ratio terms use that same order.",
+      "scope_and_credit": "Gilman posed the maximization question in Question 4.5. These quantifiers capture the pointwise reading, while the adjacent asymptotic-base question has a separate objective.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "18afd4e5927775d75010e629b980130d1df5a3e31622856f1372ad911fd83ce1",
+  "repository": "lean4human/L4H-20261209-090321-BAF8-GilmanCirculantArborescenceRatio",
+  "reviewer_operation": "site-review-W5BxhrYFL3dNdH9jt72667qF_bStx6zBiKumBFMGzgc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Question 4.5 on p. 17 gives the same-order extremality comparison. Theorem 1.8 on p. 3 fixes n ≥ 7 and the six signed steps, and §4 on pp. 15–17 specifies the undirected Cayley construction. The arborescence and Eulerian definitions, root independence and orientation rule come from §1.1 on pp. 1–2, with simplicity fixed by the Notation paragraph on p. 4. The anchored clauses cover both graph domains, every balanced orientation, inward spanning trees at root zero, nonempty positive count sets and the resulting rational inequality. The orientation witnesses follow from the graph assumptions. The adjacent asymptotic base question has a separate scope.",
+  "source_digest": "f71ddf36ce391aafa83eca87d46959bfcda65c433a6a76ca8ca0b83e8dec07bc",
+  "target_id": "proposition"
+}
